@@ -3,6 +3,7 @@ CREATE DATABASE IF NOT EXISTS inmobiliaria;
 
 USE inmobiliaria;
 
+
 CREATE TABLE personas (
     persona_id VARCHAR(10) PRIMARY KEY NOT NULL,
     nombre VARCHAR(100) NOT NULL,
