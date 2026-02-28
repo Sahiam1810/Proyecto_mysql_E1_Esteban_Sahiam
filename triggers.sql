@@ -65,3 +65,8 @@ INSERT INTO contratos VALUES
 
 
 SELECT * FROM logs_movimientos;
+
+
+-- REVISAR
+
+-- hacer un trigger que me verificque que este el precio en venta o arriendo
