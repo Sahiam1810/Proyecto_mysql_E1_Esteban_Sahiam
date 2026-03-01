@@ -7,7 +7,8 @@ INSERT INTO personas VALUES
 ('P002','Laura','Gomez','2020','3002222222','laura@email.com','Carrera 12 #8-15','1990-07-22'),
 ('P003','Andres','Martinez','3030','3003333333','andres@email.com','Av 5 #20-10','1982-03-14'),
 ('P004','Sofia','Torres','4040','3004444444','sofia@email.com','Calle 8 #3-40','1995-11-02'),
-('P005','Jorge','Castro','5050','3005555555','jorge@email.com','Carrera 15 #9-33','1978-09-18');
+('P005','Jorge','Castro','5050','3005555555','jorge@email.com','Carrera 15 #9-33','1978-09-18'),
+('P006','Ana','Jaimez','6060','3006666666','ana@email.com','Carrera 19 #8-33','1979-10-18');
 
 
 -- CLIENTES
@@ -16,7 +17,7 @@ INSERT INTO clientes VALUES
 ('C001','P002'),
 ('C002','P004'),
 ('C003','P005'),
-('C004','P001');
+('C004','P006');
 
 
 -- AGENTES
@@ -116,5 +117,5 @@ INSERT INTO estados_facturacion VALUES
 -- FACTURAS
 
 INSERT INTO facturas VALUES
-('F001','CT001',CURDATE(), CURDATE() + INTERVAL 15 DAY,1200000,'EF02',),
-('F002','CT002',CURDATE(), CURDATE() + INTERVAL 15 DAY,1200000,'EF01');
+('F001','CT001',CURDATE(), DATE_ADD(CURDATE(), INTERVAL 15 DAY), 1200000,'EF02'),
+('F002','CT002',CURDATE(), DATE_ADD(CURDATE(), INTERVAL 15 DAY), 1200000,'EF01');

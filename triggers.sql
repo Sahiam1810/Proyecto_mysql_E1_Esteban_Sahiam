@@ -52,9 +52,9 @@ BEGIN
     SELECT nombre_tipo_contrato INTO v_tipo
     FROM tipos_contratos WHERE tipo_contrato_id = NEW.tipo_contrato_id;
 
-    IF v_tipo = 'EI02' THEN -- arrendado
+    IF v_tipo = 'Arriendo' THEN 
         UPDATE inmuebles SET estado_inmueble_id = 'EI02' WHERE inmueble_id = NEW.inmueble_id;
-    ELSEIF v_tipo = 'EI03' THEN -- venta
+    ELSEIF v_tipo = 'Venta' THEN 
         UPDATE inmuebles SET estado_inmueble_id = 'EI03' WHERE inmueble_id = NEW.inmueble_id;
     END IF;
 END$$
@@ -142,26 +142,7 @@ END$$
 DELIMITER ;
 
 
-DELIMITER $$
 
-CREATE TRIGGER trg_no_reactivar_contrato
-BEFORE INSERT ON contratos
-FOR EACH ROW
-BEGIN
-
-    -- Si el contrato estaba Finalizado (2) o Cancelado (3)
-    -- y lo intentan volver a Activo (1)
-    IF (OLD.estado_contrato_id IN (2,3)) 
-    AND NEW.estado_contrato_id = 1 THEN
-
-        SIGNAL SQLSTATE '45000'
-        SET MESSAGE_TEXT = 'No se puede reactivar un contrato finalizado o cancelado. Debe crearse un nuevo contrato.';
-
-    END IF;
-
-END$$
-
-DELIMITER ; -- crear procedimiento para enviar el "error - intento de reactivar contrato" en logs_movimientos
 
 -- Verificar que existe precio de venta o precio de arriendo para poder insertar o actualizar un inmueble
 

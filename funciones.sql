@@ -16,10 +16,6 @@ BEGIN
     DECLARE v_porcentaje DECIMAL(5,2);
     DECLARE v_comision DECIMAL(15,2);
 
-    IF v_valor IS NULL OR v_porcentaje IS NULL THEN
-        RETURN 0;
-    END IF;
-
     SELECT c.valor_total, a.comision_porcentaje
     INTO v_valor, v_porcentaje
     FROM contratos c
@@ -28,9 +24,14 @@ BEGIN
     WHERE c.contrato_id = p_contrato_id
     AND tc.nombre_tipo_contrato = 'Venta';
 
+    IF v_valor IS NULL OR v_porcentaje IS NULL THEN
+        RETURN 0;
+    END IF;
+
+
     SET v_comision = v_valor * v_porcentaje / 100;
 
-    RETURN IFNULL(v_comision,0);
+    RETURN v_comision;
 END$$
 
 DELIMITER ;

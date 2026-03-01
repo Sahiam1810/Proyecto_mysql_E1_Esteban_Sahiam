@@ -158,3 +158,4 @@ CREATE TABLE reporte_pagos_pendientes (
     monto_pendiente DECIMAL(15,2) NOT NULL,
     cantidad_pagos  INT           NOT NULL
 );
+
