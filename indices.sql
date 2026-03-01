@@ -19,14 +19,6 @@ ON contratos(estado_contrato_id);
 CREATE INDEX idx_contratos_tipo 
 ON contratos(tipo_contrato_id);
 
--- Indice contrato id
-CREATE INDEX idx_pagos_contrato 
-ON pagos(contrato_id);
-
--- Indice estado pago id
-CREATE INDEX idx_pagos_estado 
-ON pagos(estado_pago_id);
-
 -- Indice fecha_pago
 CREATE INDEX idx_pagos_fecha 
 ON pagos(fecha_pago);
@@ -34,14 +26,6 @@ ON pagos(fecha_pago);
 -- indice compuesto
 CREATE INDEX idx_pagos_contrato_estado 
 ON pagos(contrato_id, estado_pago_id);
-
--- Indexar estado_inmueble_id
-CREATE INDEX idx_inmuebles_estado 
-ON inmuebles(estado_inmueble_id);
-
--- indexar tipo_inmueble_id
-CREATE INDEX idx_inmuebles_tipo 
-ON inmuebles(tipo_inmueble_id);
 
 -- indice ciudad_id
 CREATE INDEX idx_inmuebles_ciudad 

@@ -15,13 +15,11 @@ CREATE TABLE personas (
     fecha_nacimiento DATE NOT NULL
 );
 
-
 CREATE TABLE clientes (
     cliente_id VARCHAR(10)  PRIMARY KEY NOT NULL,
     persona_id VARCHAR(10)  NOT NULL,
     FOREIGN KEY (persona_id) REFERENCES personas(persona_id)
 );
-
 
 CREATE TABLE agentes (
     agente_id VARCHAR(10) PRIMARY KEY NOT NULL,
@@ -52,7 +50,7 @@ CREATE TABLE inmuebles (
     estado_inmueble_id VARCHAR(10) NOT NULL,
     direccion VARCHAR(200) NOT NULL,
     ciudad_id VARCHAR(10) NOT NULL,
-    area_m2 DECIMAL(10,2) NOT NULL,
+    area_m2 DECIMAL(10,2) NOT NULL CHECK(area_m2 > 0),
     habitaciones INT DEFAULT NULL,
     banos INT DEFAULT NULL,
     precio_venta DECIMAL(15,2)  DEFAULT NULL,
@@ -123,8 +121,10 @@ CREATE TABLE estados_facturacion(
 CREATE TABLE facturas (
     factura_id VARCHAR(10) PRIMARY KEY NOT NULL,
     contrato_id VARCHAR(10) NOT NULL,
+    fecha_emision DATE NOT NULL DEFAULT (CURRENT_DATE),
+    fecha_vencimiento DATE DEFAULT (CURDATE() + INTERVAL 15 DAY),
+    monto DECIMAL(15,2) NOT NULL,
     estado_factura_id VARCHAR(10) NOT NULL,
-    fecha DATE NOT NULL DEFAULT (CURRENT_DATE),
     FOREIGN KEY (contrato_id) REFERENCES contratos(contrato_id),
     FOREIGN KEY (estado_factura_id) REFERENCES estados_facturacion(estado_factura_id)
 );
@@ -145,7 +145,7 @@ CREATE TABLE logs_movimientos(
     nombre_de_la_tabla VARCHAR(100),
     descripcion VARCHAR(200),
     fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    usuario_DB VARCHAR(100) DEFAULT (CURRENT_USER())
+    usuario_db VARCHAR(100) DEFAULT (CURRENT_USER())
 );
 
 CREATE TABLE reporte_pagos_pendientes (
@@ -153,7 +153,7 @@ CREATE TABLE reporte_pagos_pendientes (
     fecha_reporte   DATE NOT NULL,
     contrato_id VARCHAR(10)   NOT NULL,
     cliente_id VARCHAR(10)   NOT NULL,
-    propiedad_id VARCHAR(10)   NOT NULL,
+    inmueble_id VARCHAR(10)   NOT NULL,
     tipo_contrato   VARCHAR(20)   NOT NULL,
     monto_pendiente DECIMAL(15,2) NOT NULL,
     cantidad_pagos  INT           NOT NULL

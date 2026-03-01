@@ -10,10 +10,15 @@ DELIMITER $$
 CREATE FUNCTION calcular_comision_venta(p_contrato_id VARCHAR(10))
 RETURNS DECIMAL(15,2)
 DETERMINISTIC
+READS SQL DATA
 BEGIN
     DECLARE v_valor DECIMAL(15,2);
     DECLARE v_porcentaje DECIMAL(5,2);
     DECLARE v_comision DECIMAL(15,2);
+
+    IF v_valor IS NULL OR v_porcentaje IS NULL THEN
+        RETURN 0;
+    END IF;
 
     SELECT c.valor_total, a.comision_porcentaje
     INTO v_valor, v_porcentaje
@@ -41,13 +46,24 @@ DELIMITER $$
 CREATE FUNCTION deuda_contrato_arriendo(p_contrato_id VARCHAR(10))
 RETURNS DECIMAL(15,2)
 DETERMINISTIC
+READS SQL DATA
 BEGIN
-    DECLARE v_total DECIMAL(15,2);
-    DECLARE v_pagado DECIMAL(15,2);
-    DECLARE v_deuda DECIMAL(15,2);
+    DECLARE v_total   DECIMAL(15,2) DEFAULT 0;
+    DECLARE v_pagado  DECIMAL(15,2) DEFAULT 0;
+    DECLARE v_es_arriendo INT DEFAULT 0;
 
-    SELECT valor_total
-    INTO v_total
+    SELECT COUNT(*) INTO v_es_arriendo
+    FROM contratos c
+    JOIN tipos_contratos tc ON c.tipo_contrato_id = tc.tipo_contrato_id
+    WHERE c.contrato_id = p_contrato_id
+    AND tc.nombre_tipo_contrato = 'Arriendo';
+
+    -- Si el contrato no es de arriendo o no existe, retorna 0
+    IF v_es_arriendo = 0 THEN
+        RETURN 0;
+    END IF;
+
+    SELECT valor_total INTO v_total
     FROM contratos
     WHERE contrato_id = p_contrato_id;
 
@@ -57,14 +73,12 @@ BEGIN
     WHERE contrato_id = p_contrato_id
     AND estado_pago_id = 'EP01';
 
-    SET v_deuda = v_total - v_pagado;
-
-    RETURN IFNULL(v_deuda,0);
+    RETURN IFNULL(v_total - v_pagado, 0);
 END$$
 
 DELIMITER ;
 
-SELECT calcular_comision_venta('CT002');
+SELECT deuda_contrato_arriendo('CT001');
 
 -- FUNCION 3 -- Obtener total de propiedades disponibles por tipo.
 
@@ -73,6 +87,7 @@ DELIMITER $$
 CREATE FUNCTION total_inmuebles_disponibles(p_tipo VARCHAR(40))
 RETURNS INT
 DETERMINISTIC
+READS SQL DATA
 BEGIN
     DECLARE v_total INT;
 
@@ -82,7 +97,7 @@ BEGIN
     JOIN tipos_inmuebles t ON i.tipo_inmueble_id = t.tipo_inmueble_id
     JOIN estados_inmuebles e ON i.estado_inmueble_id = e.estado_inmueble_id
     WHERE t.nombre_tipo_inmueble = p_tipo
-    AND e.nombre_estado_inmueble = 'Disponible';
+    AND i.estado_inmueble_id = 'EI01';
 
     RETURN IFNULL(v_total,0);
 END$$

@@ -65,8 +65,8 @@ GRANT SELECT, INSERT         ON inmobiliaria.contratos      TO 'agente_user'@'lo
 GRANT SELECT                 ON inmobiliaria.pagos          TO 'agente_user'@'localhost';
 GRANT SELECT                 ON inmobiliaria.clientes       TO 'agente_user'@'localhost';
 GRANT SELECT                 ON inmobiliaria.personas       TO 'agente_user'@'localhost';
-GRANT SELECT                 ON inmobiliaria.propiedades_historial  TO 'agente_user'@'localhost';
-GRANT SELECT                 ON inmobiliaria.contratos_auditoria    TO 'agente_user'@'localhost';
+GRANT SELECT                 ON inmobiliaria.logs_movimientos  TO 'agente_user'@'localhost';
+
 
 
 -- ============================================================
@@ -97,6 +97,9 @@ GRANT SELECT ON inmobiliaria.pagos                       TO 'contador_user'@'loc
 GRANT SELECT ON inmobiliaria.contratos                   TO 'contador_user'@'localhost';
 GRANT SELECT ON inmobiliaria.reporte_pagos_pendientes    TO 'contador_user'@'localhost';
 GRANT SELECT ON inmobiliaria.inmuebles              TO 'contador_user'@'localhost';
+GRANT SELECT ON inmobiliaria.logs_movimientos TO 'contador_user'@'localhost';
+GRANT SELECT ON inmobiliaria.tipos_inmuebles TO 'contador_user'@'localhost';
+GRANT SELECT ON inmobiliaria.estados_inmuebles TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.calcular_comision_venta      TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.deuda_contrato_arriendo       TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.total_inmuebles_disponibles TO 'contador_user'@'localhost';
