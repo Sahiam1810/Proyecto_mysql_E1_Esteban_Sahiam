@@ -16,11 +16,12 @@ Base de datos relacional para gestionar el portafolio de propiedades, clientes, 
 6. [Funciones personalizadas (UDFs)](#funciones-personalizadas-udfs)
 7. [Triggers](#triggers)
 8. [Procedimientos almacenados](#procedimientos-almacenados)
-9. [Usuarios y privilegios](#usuarios-y-privilegios)
-10. [Índices — justificación de cada uno](#índices)
-11. [Particionamiento](#particionamiento)
-12. [Eventos programados](#eventos-programados)
-13. [Guía de pruebas paso a paso](#guía-de-pruebas-paso-a-paso)
+9. [Vistas](#vistas)
+10. [Usuarios y privilegios](#usuarios-y-privilegios)
+11. [Índices — justificación de cada uno](#índices)
+12. [Particionamiento](#particionamiento)
+13. [Eventos programados](#eventos-programados)
+14. [Guía de pruebas paso a paso](#guía-de-pruebas-paso-a-paso)
 
 ---
 
@@ -57,8 +58,9 @@ Ejecutar los archivos en este orden estricto. Cada paso depende del anterior.
 5. triggers.sql            → Crea los triggers (dependen de las tablas)
 6. procedimientos.sql      → Crea los procedimientos (dependen de funciones y triggers)
 7. indices.sql             → Crea los índices (las tablas deben existir)
-8. creacionUsuarios.sql    → Crea usuarios (la base de datos debe existir)
-9. evento.sql              → Crea los eventos (dependen de tablas y funciones)
+8. vistas.sql              → Crea las vistas
+9. creacionUsuarios.sql    → Crea usuarios (la base de datos debe existir)
+10. evento.sql              → Crea los eventos (dependen de tablas y funciones)
 ```
 
 > **(\*) Importante sobre `particiones.sql`:** Este archivo reemplaza las tablas `pagos` y `logs_movimientos` de `tablas.sql`. Si ya ejecutaste `tablas.sql`, antes de ejecutar `particiones.sql` debes eliminar esas dos tablas y Luego ejecuta `particiones.sql` y después `inserts.sql` nuevamente.
@@ -346,6 +348,30 @@ Todos los procedimientos siguen el mismo patrón de seguridad:
 
 ---
 
+## Vistas
+
+> [text](vitas.sql)
+
+### `v_inmuebles_disponibles`
+
+Esta vista nos muestra los inmuebles disponibles con nombres legibles (tipo, ciudad, agente).
+
+- Caso de uso: portal de búsqueda para clientes y agentes.
+
+### `v_contratos_activos`
+
+Esta vista nos muestra los contactos activos con cliente, inmueble y agente legibles
+
+- Caso de uso: panel de gestión del agente y del contador.
+
+### `v_pagos_pendientes_y_vencidos`
+
+Esta vista nos muestra los pagos sin cobrar con nombre del cliente e inmueble
+
+- gestión de cobranza para contador y agente.
+
+---
+
 ## Usuarios y privilegios
 
 [text](creacionUsuarios.sql)
@@ -491,41 +517,18 @@ SET GLOBAL event_scheduler = ON;
 SHOW VARIABLES LIKE 'event_scheduler';
 ```
 
----
-
-## Vistas
-
-> [text](vitas.sql)
-
-### `v_inmuebles_disponibles`
-
-Esta vista nos muestra los inmuebles disponibles con nombres legibles (tipo, ciudad, agente).
-
-- Caso de uso: portal de búsqueda para clientes y agentes.
-
-### `v_contratos_activos`
-
-Esta vista nos muestra los contactos activos con cliente, inmueble y agente legibles
-
-- Caso de uso: panel de gestión del agente y del contador.
-
-### `v_pagos_pendientes_y_vencidos`
-
-Esta vista nos muestra los pagos sin cobrar con nombre del cliente e inmueble
-
-- gestión de cobranza para contador y agente.
 
 
 ----
 
 ## Guía de pruebas paso a paso
 
-### Paso 1 — Crear la base de datos
+### Paso 1 — Crear la base de datos y las tablas
 
 ```sql
 SOURCE tablas.sql;
 SHOW TABLES;
--- Resultado esperado: 17 tablas
+-- Resultado esperado: 18 tablas
 ```
 
 ### Paso 2 — Aplicar particionamiento
@@ -642,7 +645,20 @@ SHOW INDEX FROM pagos;
 SHOW INDEX FROM inmuebles;
 ```
 
-### Paso 8 — Crear usuarios y verificar
+### Paso 8 — Crear vistas
+
+```sql
+SOURCE vistas.sql;
+
+SELECT * FROM v_inmuebles_disponibles;
+SELECT * FROM v_contratos_activos;
+SELECT * FROM v_pagos_pendientes_y_vencidos;
+
+SHOW FULL TABLES WHERE Table_type = 'VIEW';
+```
+
+
+### Paso 9 — Crear usuarios y verificar
 
 ```sql
 SOURCE creacionUsuarios.sql;
@@ -652,7 +668,7 @@ SHOW GRANTS FOR 'contador_user'@'localhost';
 SHOW GRANTS FOR 'cliente_user'@'localhost';
 ```
 
-### Paso 9 — Activar y verificar eventos
+### Paso 10 — Activar y verificar eventos
 
 ```sql
 SET GLOBAL event_scheduler = ON;
@@ -683,3 +699,9 @@ SELECT * FROM logs_movimientos ORDER BY fecha_hora DESC;
 -- Ver todos los errores registrados
 SELECT * FROM error_logs ORDER BY fecha_hora DESC;
 ```
+
+### Tecnologias utilizadas:
+
+- MySQL
+- SQL (Procedimientos Almacenados, Funciones, Triggers, Eventos, Vistas)
+- Modelo Relacional — Normalización hasta 3FN
