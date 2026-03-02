@@ -695,10 +695,16 @@ SELECT * FROM reporte_pagos_pendientes;
 ```sql
 -- Ver todos los movimientos registrados
 SELECT * FROM logs_movimientos ORDER BY fecha_hora DESC;
+```
+
+![alt text](imagenes/logs_movimientos.png)
+
+```
 
 -- Ver todos los errores registrados
 SELECT * FROM error_logs ORDER BY fecha_hora DESC;
 ```
+![alt text](imagenes/error_logs.png)
 
 ### Tecnologias utilizadas:
 
