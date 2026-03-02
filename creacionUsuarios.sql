@@ -45,17 +45,16 @@ GRANT EXECUTE ON FUNCTION inmobiliaria.total_inmuebles_disponibles TO 'contador_
 CREATE USER IF NOT EXISTS 'cliente_user'@'localhost'
 IDENTIFIED BY 'Cliente@Inmo2025!';
 
-GRANT SELECT ON inmobiliaria.inmuebles TO 'cliente_user'@'localhost';
+-- Inmuebles via vista (ya incluye tipo, estado, ciudad, agente internamente)
+GRANT SELECT ON inmobiliaria.v_inmuebles_disponibles TO 'cliente_user'@'localhost';
+
 GRANT SELECT ON inmobiliaria.contratos TO 'cliente_user'@'localhost';
+GRANT SELECT ON inmobiliaria.tipos_contratos TO 'cliente_user'@'localhost';
+GRANT SELECT ON inmobiliaria.estados_contratos TO 'cliente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.pagos TO 'cliente_user'@'localhost';
+GRANT SELECT ON inmobiliaria.estados_pagos TO 'cliente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.facturas TO 'cliente_user'@'localhost';
--- Catálogos necesarios para traducir IDs a nombres en consultas con JOIN
-GRANT SELECT ON inmobiliaria.tipos_inmuebles    TO 'cliente_user'@'localhost';
-GRANT SELECT ON inmobiliaria.estados_inmuebles  TO 'cliente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.estados_facturacion TO 'cliente_user'@'localhost';
-GRANT SELECT ON inmobiliaria.tipos_contratos    TO 'cliente_user'@'localhost';
-GRANT SELECT ON inmobiliaria.estados_contratos  TO 'cliente_user'@'localhost';
-GRANT SELECT ON inmobiliaria.estados_pagos      TO 'cliente_user'@'localhost';
 
 
 -- agente red  Solo puede conectarse desde la red interna de la oficina (`192.168.1.x`).

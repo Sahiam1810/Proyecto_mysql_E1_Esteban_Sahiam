@@ -3,12 +3,12 @@ USE inmobiliaria;
 
 -- Particion a pagos
 CREATE TABLE pagos (
-    pago_id        VARCHAR(10)   NOT NULL,
-    contrato_id    VARCHAR(10)   NOT NULL,
-    fecha_pago     DATE          NOT NULL,
-    monto          DECIMAL(15,2) NOT NULL,
-    tipo_pago_id   VARCHAR(10)   NOT NULL,
-    estado_pago_id VARCHAR(10)   NOT NULL,
+    pago_id VARCHAR(10) NOT NULL,
+    contrato_id VARCHAR(10) NOT NULL,
+    fecha_pago DATE NOT NULL,
+    monto DECIMAL(15,2) NOT NULL,
+    tipo_pago_id VARCHAR(10) NOT NULL,
+    estado_pago_id VARCHAR(10) NOT NULL,
     PRIMARY KEY (pago_id, fecha_pago)
 )
 PARTITION BY RANGE (YEAR(fecha_pago)) (
@@ -23,12 +23,12 @@ PARTITION BY RANGE (YEAR(fecha_pago)) (
 
 -- Particion a logs_movimientos
 CREATE TABLE logs_movimientos (
-    id                    INT          NOT NULL AUTO_INCREMENT,
+    id INT NOT NULL AUTO_INCREMENT,
     nombre_del_movimiento VARCHAR(100),
-    nombre_de_la_tabla    VARCHAR(100),
-    descripcion           VARCHAR(200),
-    fecha_hora            DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    usuario_db            VARCHAR(100) DEFAULT (CURRENT_USER()),
+    nombre_de_la_tabla VARCHAR(100),
+    descripcion VARCHAR(200),
+    fecha_hora DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    usuario_db VARCHAR(100) DEFAULT (CURRENT_USER()),
 
     PRIMARY KEY (id, fecha_hora)
 )

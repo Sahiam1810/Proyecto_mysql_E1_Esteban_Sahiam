@@ -7,11 +7,11 @@ ON contratos(cliente_id);
 CREATE INDEX idx_contratos_inmueble 
 ON contratos(inmueble_id);
 
---Indice agente_id
+-- Indice agente_id
 CREATE INDEX idx_contratos_agente 
 ON contratos(agente_id);
 
---Indice estado_contrato_id
+-- Indice estado_contrato_id
 CREATE INDEX idx_contratos_estado 
 ON contratos(estado_contrato_id);
 

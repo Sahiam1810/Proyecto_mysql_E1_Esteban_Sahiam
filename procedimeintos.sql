@@ -101,8 +101,8 @@ CREATE PROCEDURE crear_contrato(
     IN p_agente_id VARCHAR(10)
 )
 BEGIN
-    DECLARE v_codigo          INT;
-    DECLARE v_mensaje         TEXT;
+    DECLARE v_codigo INT;
+    DECLARE v_mensaje TEXT;
     DECLARE v_estado_inmueble VARCHAR(10);
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
@@ -139,8 +139,8 @@ BEGIN
         PREPARE stmt FROM @sql;
         SET @cid = p_contrato_id;  SET @tip = p_tipo_contrato_id;
         SET @fi  = p_fecha_inicio; SET @ff  = p_fecha_fin;
-        SET @val = p_valor_total;  SET @cli = p_cliente_id;
-        SET @inm = p_inmueble_id;  SET @agt = p_agente_id;
+        SET @val = p_valor_total; SET @cli = p_cliente_id;
+        SET @inm = p_inmueble_id; SET @agt = p_agente_id;
         EXECUTE stmt USING @cid, @tip, @fi, @ff, @val, @cli, @inm, @agt;
         DEALLOCATE PREPARE stmt;
 
@@ -165,19 +165,19 @@ CALL crear_contrato('CT005', 'TC02', '2025-05-01', '2026-04-30', 14400000, 'C002
 DELIMITER $$
 
 CREATE PROCEDURE actualizar_estado_pago(
-    IN p_pago_id      VARCHAR(10),
+    IN p_pago_id VARCHAR(10),
     IN p_nuevo_estado VARCHAR(10)
 )
 BEGIN
-    DECLARE v_codigo        INT;
-    DECLARE v_mensaje       TEXT;
-    DECLARE v_filas         INT;
+    DECLARE v_codigo INT;
+    DECLARE v_mensaje TEXT;
+    DECLARE v_filas INT;
     DECLARE v_estado_actual VARCHAR(10);
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS CONDITION 1
-            v_codigo  = MYSQL_ERRNO,
+            v_codigo = MYSQL_ERRNO,
             v_mensaje = MESSAGE_TEXT;
         ROLLBACK;
         INSERT INTO error_logs (nombre_del_procedimiento, nombre_de_la_tabla, codigo_de_error, error_message, mensaje_enviado)
@@ -232,15 +232,15 @@ CREATE PROCEDURE actualizar_estado_inmueble(
     IN p_nuevo_estado VARCHAR(10)
 )
 BEGIN
-    DECLARE v_codigo  INT;
+    DECLARE v_codigo INT;
     DECLARE v_mensaje TEXT;
-    DECLARE v_filas   INT;
-    DECLARE v_existe  INT DEFAULT 0;
+    DECLARE v_filas INT;
+    DECLARE v_existe INT DEFAULT 0;
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS CONDITION 1
-            v_codigo  = MYSQL_ERRNO,
+            v_codigo = MYSQL_ERRNO,
             v_mensaje = MESSAGE_TEXT;
         ROLLBACK;
         INSERT INTO error_logs (nombre_del_procedimiento, nombre_de_la_tabla, codigo_de_error, error_message, mensaje_enviado)
@@ -305,16 +305,16 @@ BEGIN
     ELSE
         SELECT
             c.contrato_id,
-            tc.nombre_tipo_contrato             AS tipo_contrato,
-            i.titulo                            AS inmueble,
+            tc.nombre_tipo_contrato AS tipo_contrato,
+            i.titulo AS inmueble,
             c.valor_total,
             deuda_contrato_arriendo(c.contrato_id) AS deuda_pendiente,
             c.fecha_inicio,
             c.fecha_fin
         FROM contratos c
         INNER JOIN tipos_contratos tc ON tc.tipo_contrato_id = c.tipo_contrato_id
-        INNER JOIN inmuebles i        ON i.inmueble_id       = c.inmueble_id
-        WHERE c.cliente_id         = p_cliente_id
+        INNER JOIN inmuebles i ON i.inmueble_id = c.inmueble_id
+        WHERE c.cliente_id = p_cliente_id
         AND c.estado_contrato_id = 1
         ORDER BY c.fecha_inicio;
     END IF;
@@ -337,19 +337,19 @@ CALL obtener_deuda_cliente('C999');
 DELIMITER $$
 
 CREATE PROCEDURE finalizar_contrato(
-    IN p_contrato_id     VARCHAR(10),
+    IN p_contrato_id VARCHAR(10),
     IN p_nuevo_estado_id TINYINT        -- 2 = Finalizado, 3 = Cancelado
 )
 BEGIN
     DECLARE v_estado_actual TINYINT;
-    DECLARE v_filas        INT;
-    DECLARE v_codigo       INT;
-    DECLARE v_mensaje      TEXT;
+    DECLARE v_filas INT;
+    DECLARE v_codigo INT;
+    DECLARE v_mensaje TEXT;
 
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         GET DIAGNOSTICS CONDITION 1
-            v_codigo  = MYSQL_ERRNO,
+            v_codigo = MYSQL_ERRNO,
             v_mensaje = MESSAGE_TEXT;
         ROLLBACK;
         INSERT INTO error_logs

@@ -1,3 +1,10 @@
+-- Activar
+SET GLOBAL event_scheduler = ON;
+
+SHOW VARIABLES LIKE 'event_scheduler';
+
+
+-- Evento reporte de pagos pendientes mensual
 DELIMITER $$
 
 CREATE EVENT ev_reporte_pagos_pendientes
@@ -42,13 +49,8 @@ END$$
 DELIMITER ;
 
 
--- Activar
-SET GLOBAL event_scheduler = ON;
 
-SHOW VARIABLES LIKE 'event_scheduler';
-
-
-
+-- Evento generar factura mensual
 DELIMITER $$
 
 CREATE EVENT generar_facturacion_mensual

@@ -131,7 +131,7 @@ CREATE TABLE facturas (
 
 CREATE TABLE error_logs (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_del_procedimiento  VARCHAR(100),
+    nombre_del_procedimiento VARCHAR(100),
     nombre_de_la_tabla VARCHAR(100),
     codigo_de_error INT,
     error_message VARCHAR(1000),
@@ -141,7 +141,7 @@ CREATE TABLE error_logs (
 
 CREATE TABLE logs_movimientos(
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nombre_del_movimiento  VARCHAR(100),
+    nombre_del_movimiento VARCHAR(100),
     nombre_de_la_tabla VARCHAR(100),
     descripcion VARCHAR(200),
     fecha_hora TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -150,12 +150,12 @@ CREATE TABLE logs_movimientos(
 
 CREATE TABLE reporte_pagos_pendientes (
     reporte_id INT AUTO_INCREMENT PRIMARY KEY,
-    fecha_reporte   DATE NOT NULL,
-    contrato_id VARCHAR(10)   NOT NULL,
-    cliente_id VARCHAR(10)   NOT NULL,
-    inmueble_id VARCHAR(10)   NOT NULL,
-    tipo_contrato   VARCHAR(20)   NOT NULL,
+    fecha_reporte DATE NOT NULL,
+    contrato_id VARCHAR(10) NOT NULL,
+    cliente_id VARCHAR(10) NOT NULL,
+    inmueble_id VARCHAR(10) NOT NULL,
+    tipo_contrato VARCHAR(20) NOT NULL,
     monto_pendiente DECIMAL(15,2) NOT NULL,
-    cantidad_pagos  INT           NOT NULL
+    cantidad_pagos  INT NOT NULL
 );
 

@@ -37,6 +37,7 @@ inmobiliaria/
 ├── particiones.sql      → Redefinición de pagos y logs_movimientos con particionamiento
 ├── creacionUsuarios.sql → Usuarios y privilegios por rol
 └── evento.sql           → Eventos programados mensuales
+├── vistas.sql           → Vistas creadas
 └── README.md            → Documentacion completa
 └── imagenes             → Imagenes que se muestran a travez de la documentacion
     └── diagramaER.png
@@ -71,6 +72,10 @@ Ejecutar los archivos en este orden estricto. Cada paso depende del anterior.
 Tablas sueltas:
 
 > ![alt text](imagenes/tablasLogs.png)
+
+Vistas:
+
+> ![alt text](imagenes/vistas.png)
 
 ---
 
@@ -490,6 +495,28 @@ SHOW VARIABLES LIKE 'event_scheduler';
 
 ## Vistas
 
+> [text](vitas.sql)
+
+### `v_inmuebles_disponibles`
+
+Esta vista nos muestra los inmuebles disponibles con nombres legibles (tipo, ciudad, agente).
+
+- Caso de uso: portal de búsqueda para clientes y agentes.
+
+### `v_contratos_activos`
+
+Esta vista nos muestra los contactos activos con cliente, inmueble y agente legibles
+
+- Caso de uso: panel de gestión del agente y del contador.
+
+### `v_pagos_pendientes_y_vencidos`
+
+Esta vista nos muestra los pagos sin cobrar con nombre del cliente e inmueble
+
+- gestión de cobranza para contador y agente.
+
+
+----
 
 ## Guía de pruebas paso a paso
 
