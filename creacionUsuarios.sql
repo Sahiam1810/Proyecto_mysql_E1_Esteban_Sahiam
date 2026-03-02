@@ -20,6 +20,7 @@ GRANT SELECT ON inmobiliaria.pagos TO 'agente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.clientes TO 'agente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.personas TO 'agente_user'@'localhost';
 GRANT SELECT ON inmobiliaria.logs_movimientos TO 'agente_user'@'localhost';
+GRANT SELECT ON inmobiliaria.v_contratos_activos TO 'agente_user'@'localhost';
 
 
 -- CONTADOR solo pueder ver datos no puede actualizar ni eliminar nada
@@ -35,6 +36,7 @@ GRANT SELECT ON inmobiliaria.inmuebles TO 'contador_user'@'localhost';
 GRANT SELECT ON inmobiliaria.logs_movimientos TO 'contador_user'@'localhost';
 GRANT SELECT ON inmobiliaria.tipos_inmuebles TO 'contador_user'@'localhost';
 GRANT SELECT ON inmobiliaria.estados_inmuebles TO 'contador_user'@'localhost';
+GRANT SELECT ON inmobiliaria.v_pagos_pendientes_y_vencidos TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.calcular_comision_venta TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.deuda_contrato_arriendo TO 'contador_user'@'localhost';
 GRANT EXECUTE ON FUNCTION inmobiliaria.total_inmuebles_disponibles TO 'contador_user'@'localhost';
@@ -68,6 +70,7 @@ GRANT SELECT ON inmobiliaria.pagos TO 'agente_red'@'192.168.1.%';
 GRANT SELECT ON inmobiliaria.clientes TO 'agente_red'@'192.168.1.%';
 GRANT SELECT ON inmobiliaria.personas TO 'agente_red'@'192.168.1.%';
 GRANT SELECT ON inmobiliaria.logs_movimientos TO 'agente_red'@'192.168.1.%';
+GRANT SELECT ON inmobiliaria.v_contratos_activos TO 'agente_red'@'192.168.1.%';
 
 
 -- Verificar permisos asignados

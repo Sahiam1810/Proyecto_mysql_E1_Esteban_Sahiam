@@ -2,7 +2,7 @@ USE inmobiliaria;
 
 -- Vista de inmuebles disponibles
 
-CREATE VIEW v_inmuebles_disponibles AS
+CREATE OR REPLACE VIEW v_inmuebles_disponibles AS
 SELECT
     i.inmueble_id,
     i.titulo,
@@ -29,7 +29,7 @@ SELECT * FROM v_inmuebles_disponibles;
 
 -- Vista contratos activos
 
-CREATE VIEW v_contratos_activos AS
+CREATE OR REPLACE VIEW v_contratos_activos AS
 SELECT
     ct.contrato_id,
     tc.nombre_tipo_contrato AS tipo_contrato,
