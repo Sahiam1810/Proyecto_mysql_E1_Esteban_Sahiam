@@ -37,6 +37,7 @@ END$$
 DELIMITER ;
 
 SELECT calcular_comision_venta('CT002');
+-- Resultado esperado: 7500000.00 (250,000,000 × 3%)
 
 
 -- funcion 2 Calcular deuda pendiente en contratos de arriendo.
@@ -80,6 +81,8 @@ END$$
 DELIMITER ;
 
 SELECT deuda_contrato_arriendo('CT001');
+-- Resultado esperado: 13200000.00
+
 
 -- FUNCION 3 -- Obtener total de propiedades disponibles por tipo.
 
@@ -106,3 +109,4 @@ END$$
 DELIMITER ;
 
 SELECT total_inmuebles_disponibles('Casa');
+-- Resultado esperado: 1
