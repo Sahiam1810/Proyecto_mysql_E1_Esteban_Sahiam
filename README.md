@@ -282,7 +282,7 @@ SELECT total_inmuebles_disponibles('Casa');
 
 **Qué hace:** Si el `estado_inmueble_id` cambió (verifica `OLD <> NEW`), consulta los nombres legibles de los estados en `estados_inmuebles` y registra el cambio en `logs_movimientos` con la descripción `'Inmueble I001 cambio de "Disponible" a "Arrendado"'`.
 
-**Por qué AFTER y no BEFORE:** Se usa AFTER porque necesitamos que el cambio ya haya ocurrido para registrarlo como hecho consumado. Con BEFORE el cambio podría aún no haberse aplicado.
+#### Por qué AFTER y no BEFORE: Se usa AFTER porque necesitamos que el cambio ya haya ocurrido para registrarlo como hecho consumado. Con BEFORE el cambio podría aún no haberse aplicado.
 ---
 
 ### `trg_nuevo_contrato` — AFTER INSERT ON contratos
